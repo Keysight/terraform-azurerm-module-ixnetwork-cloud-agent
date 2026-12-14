@@ -50,13 +50,13 @@ variable "Eth2SubnetId" {
 }
 
 variable "ImageSku" {
-	default = "keysight-ixnetwork-cloud-test-appliance-26-3-0"
+	default = "keysight-ixnetwork-cloud-test-appliance-26-6-0"
 	description = "An instance of an offer, such as a major release of a distribution."
 	type = string
 }
 
 variable "ImageVersion" {
-	default = "26.3.9"
+	default = "26.6.34"
 	description = "The version number of an image SKU."
 	type = string
 }
@@ -134,20 +134,20 @@ variable "UserProjectTag" {
 }
 
 variable "Version" {
-	default = "26.3.0"
+	default = "26.6.0"
 	description = "Versioning of the application using the deployment"
 	type = string
 }
 
 variable "VmSize" {
-	default = "Standard_F8s_v2"
+	default = "Standard_E8s_v5"
 	description = "Category, series and instance specifications associated with the VM"
 	type = string
 	validation {
-		condition = contains([ "Standard_F4s_v2", "Standard_F8s_v2", "Standard_F16s_v2" ], var.VmSize)
+		condition = contains([ "Standard_E4s_v5", "Standard_E8s_v5", "Standard_E16s_v5" ], var.VmSize)
 		error_message = <<EOF
 VmSize must be one of the following sizes:
-	Standard_F4s_v2, Standard_F8s_v2, Standard_F16s_v2
+	Standard_E4s_v5, Standard_E8s_v5, Standard_E16s_v5
 		EOF
 	}
 }
